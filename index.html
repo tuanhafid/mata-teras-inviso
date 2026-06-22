@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>M.A.T.A TERAS INVISO</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial;
+}
+
+body{
+  background:linear-gradient(135deg,#081120,#1e3a8a);
+  color:white;
+  overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* ================= LOGIN ================= */
+
+#cover{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.panel{
+  width:340px;
+  background:#111827;
+  border-radius:14px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 0 25px rgba(56,189,248,0.25);
+}
+
+.title{
+  color:#38bdf8;
+  font-size:28px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+.subtitle{
+  margin-top:10px;
+  color:#94a3b8;
+  font-size:14px;
+}
+
+/* ================= FINGERPRINT ================= */
+
+.fingerprint{
+  width:130px;
+  height:130px;
+  border:3px solid #38bdf8;
+  border-radius:50%;
+  margin:25px auto 10px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:55px;
+  cursor:pointer;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:manipulation;
+  transition:0.2s;
+  animation:pulse 1.5s infinite;
+}
+
+.fingerprint:active{
+  transform:scale(0.95);
+}
+
+@keyframes pulse{
+  0%{opacity:1;}
+  50%{opacity:0.6;}
+  100%{opacity:1;}
+}
+
+.bar{
+  width:100%;
+  height:6px;
+  background:#1f2937;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:15px;
+}
+
+.fill{
+  width:0%;
+  height:100%;
+  background:#38bdf8;
+}
+
+.status{
+  margin-top:15px;
+  font-size:13px;
+  color:#94a3b8;
+}
+
+/* ================= ACCESS ================= */
+
+#access{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:black;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:99;
+}
+
+#access h1{
+  color:#38bdf8;
+  letter-spacing:4px;
+}
+
+/* ================= DATABASE ================= */
+
+#db{
+  display:none;
+  padding:20px;
+}
+
+.header{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.header h1{
+  color:#38bdf8;
+}
+
+.card{
+  max-width:900px;
+  margin:15px auto;
+  background:#111827;
+  padding:20px;
+  border-left:4px solid #38bdf8;
+  border-radius:10px;
+  line-height:1.7;
+}
+
+.card h2{
+  color:#38bdf8;
+  margin-bottom:10px;
+}
+
+.logout{
+  text-align:center;
+  margin-top:25px;
+}
+
+.logout button{
+  background:#ef4444;
+  border:none;
+  color:white;
+  padding:12px 20px;
+  border-radius:8px;
+  font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= COVER ================= -->
+
+<div id="cover">
+
+  <div class="panel">
+
+    <div class="title">
+      M.A.T.A TERAS INVISO
+    </div>
+
+    <div class="subtitle">
+      Sistem akses operasi stealth M.A.T.A
+    </div>
+
+    <div class="fingerprint"
+    onmousedown="startScan()"
+    onmouseup="stopScan()"
+    ontouchstart="startScan()"
+    ontouchend="setTimeout(stopScan,50)">
+      ⬤
+    </div>
+
+    <div class="bar">
+      <div class="fill" id="fill"></div>
+    </div>
+
+    <div class="status" id="status">
+      TEKAN & TAHAN UNTUK IMBAS
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ================= ACCESS ================= -->
+
+<div id="access">
+
+  <h1>ACCESS GRANTED</h1>
+  <p>Membuka sistem M.A.T.A...</p>
+
+</div>
+
+<!-- ================= DATABASE ================= -->
+
+<div id="db">
+
+  <div class="header">
+    <h1>M.A.T.A TERAS INVISO</h1>
+    <p>Database operasi rahsia M.A.T.A</p>
+  </div>
+
+  <div class="card">
+    <h2>1. Pengenalan Teras Inviso</h2>
+    Teras Inviso ialah unit operasi stealth dalam organisasi M.A.T.A yang digunakan untuk misi sulit dan operasi tanpa jejak digital.
+  </div>
+
+  <div class="card">
+    <h2>2. Fungsi Utama</h2>
+    Unit ini bertanggungjawab terhadap operasi penyusupan, perlindungan data rahsia, dan pengawasan sistem berisiko tinggi.
+  </div>
+
+  <div class="card">
+    <h2>3. Ejen Inviso</h2>
+    Ejen dalam Teras Inviso mempunyai latihan khas dalam stealth, strategi operasi, teknologi, dan penyamaran digital.
+  </div>
+
+  <div class="card">
+    <h2>4. Ejen Hafid</h2>
+    Ejen Hafid dikenali sebagai ejen yang mempunyai minat tinggi dalam teknologi stealth dan sistem operasi M.A.T.A.
+  </div>
+
+  <div class="card">
+    <h2>5. Ketua Teras</h2>
+    Ketua Teras Inviso mengurus semua operasi rahsia dan memastikan keselamatan identiti setiap ejen sentiasa terpelihara.
+  </div>
+
+  <div class="card">
+    <h2>6. Sistem Keselamatan</h2>
+    Semua data operasi disimpan menggunakan sistem enkripsi M.A.T.A Core bagi mengelakkan sebarang pencerobohan luar.
+  </div>
+
+  <div class="card">
+    <h2>7. Rekod Operasi</h2>
+    Semua misi yang dijalankan oleh unit Inviso direkod secara automatik untuk tujuan keselamatan dan analisis operasi.
+  </div>
+
+  <div class="card">
+    <h2>8. Teknologi Inviso</h2>
+    Teras Inviso menggunakan teknologi anti-jejak dan perlindungan identiti semasa menjalankan operasi stealth.
+  </div>
+
+  <div class="card">
+    <h2>9. Status Sistem</h2>
+    Sistem M.A.T.A kini berada dalam keadaan stabil dan aktif untuk penggunaan ejen berdaftar.
+  </div>
+
+  <div class="card">
+    <h2>10. Akses Ejen</h2>
+    Semua akses ke dalam sistem dipantau secara automatik oleh protokol keselamatan organisasi M.A.T.A.
+  </div>
+
+  <div class="logout">
+    <button onclick="logout()">KELUAR SISTEM</button>
+  </div>
+
+</div>
+
+<script>
+
+let hold = 0;
+let timer;
+
+function startScan(){
+
+  hold = 0;
+
+  document.getElementById("status").innerText =
+  "Mengimbas cap jari...";
+
+  timer = setInterval(()=>{
+
+    hold += 2;
+
+    document.getElementById("fill").style.width =
+    hold + "%";
+
+    if(hold >= 100){
+
+      clearInterval(timer);
+
+      document.getElementById("access").style.display =
+      "flex";
+
+      setTimeout(()=>{
+
+        document.getElementById("cover").style.display =
+        "none";
+
+        document.getElementById("access").style.display =
+        "none";
+
+        document.getElementById("db").style.display =
+        "block";
+
+      },2000);
+    }
+
+  },60);
+}
+
+function stopScan(){
+
+  clearInterval(timer);
+
+  if(hold < 100){
+
+    document.getElementById("fill").style.width =
+    "0%";
+
+    document.getElementById("status").innerText =
+    "Imbas dibatalkan. Tekan & tahan semula.";
+  }
+}
+
+function logout(){
+
+  document.getElementById("db").style.display =
+  "none";
+
+  document.getElementById("cover").style.display =
+  "flex";
+
+  document.getElementById("fill").style.width =
+  "0%";
+
+  document.getElementById("status").innerText =
+  "TEKAN & TAHAN UNTUK IMBAS";
+}
+
+</script>
+
+</body>
+</html>
